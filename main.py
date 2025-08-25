@@ -95,6 +95,15 @@ Examples:
         help="Random seed for reproducible sampling.",
     )
 
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        dest="verbose",
+        type=bool,
+        default=False,
+        help="Enable verbose output.",
+    )
+
     args = parser.parse_args()
 
     # Set MLflow tracking URI if provided
@@ -164,7 +173,7 @@ Examples:
 
         # Train SOM (with optional MLflow tracking)
         analyzer = TwitterSOMAnalyzer(config)
-        training_stats = analyzer.train(collection)
+        training_stats = analyzer.train(collection, verbose=args.verbose)
 
         # Analyze results
         cluster_summary = analyzer.get_all_clusters_summary()
